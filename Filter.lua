@@ -1,11 +1,18 @@
 local addonName, ns = ...
 
+local menu -- the open filter menu, if any
+
+local function IsMenuOpen()
+    return menu ~= nil and menu:IsShown()
+end
+
 local function ShowFilterMenu(owner)
     if not (MenuUtil and MenuUtil.CreateContextMenu) then
         ns:Print("Filter menu unavailable. Use /fmn show|hide <category>.")
         return
     end
-    MenuUtil.CreateContextMenu(owner, function(_, root)
+    ns:HideTooltip()
+    menu = MenuUtil.CreateContextMenu(owner, function(_, root)
         root:CreateTitle("Forever Map Notes")
         for _, category in ipairs(ns.CATEGORIES) do
             root:CreateCheckbox(category.label,
@@ -28,6 +35,8 @@ end
 local ICON_MASK = "Interface\\AddOns\\" .. addonName .. "\\Textures\\PinMask"
 local HOVER_TEXTURE = "Interface\\AddOns\\" .. addonName .. "\\Textures\\ButtonHover"
 local ICON_SIZE = 16 -- leaves room for the blue hover ring around it
+-- The note art sits low in its icon, so it is raised to look centred.
+local ICON_X, ICON_Y = 0, 1
 
 -- Round button in the bottom-left corner of the world map, built from the
 -- same textures as the map's own tracking options button (top-left).
@@ -42,7 +51,7 @@ function ns:SetupFilterButton()
     local background = button:CreateTexture(nil, "BACKGROUND")
     background:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
     background:SetSize(25, 25)
-    background:SetPoint("TOPLEFT", 2, -4)
+    background:SetPoint("TOPLEFT", 3, -3) -- centred in the border's ring
 
     -- Blue ring inside the gold border while hovered, under the icon.
     local hover = button:CreateTexture(nil, "BORDER")
@@ -53,7 +62,7 @@ function ns:SetupFilterButton()
     local icon = button:CreateTexture(nil, "ARTWORK")
     icon:SetTexture("Interface\\Icons\\INV_Misc_Note_01")
     icon:SetSize(ICON_SIZE, ICON_SIZE)
-    icon:SetPoint("CENTER", background)
+    icon:SetPoint("CENTER", background, "CENTER", ICON_X, ICON_Y)
     icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     if button.CreateMaskTexture then
         local mask = button:CreateMaskTexture()
@@ -69,14 +78,15 @@ function ns:SetupFilterButton()
 
     -- Nudge the icon while pressed, like the game's button.
     button:SetScript("OnMouseDown", function()
-        icon:SetPoint("CENTER", background, "CENTER", 1, -1)
+        icon:SetPoint("CENTER", background, "CENTER", ICON_X + 1, ICON_Y - 1)
     end)
     button:SetScript("OnMouseUp", function()
-        icon:SetPoint("CENTER", background)
+        icon:SetPoint("CENTER", background, "CENTER", ICON_X, ICON_Y)
     end)
     button:SetScript("OnClick", ShowFilterMenu)
     button:SetScript("OnEnter", function(self)
         hover:Show()
+        if IsMenuOpen() then return end -- the menu already says what it does
         local tooltip = ns:GetTooltip(self, "ANCHOR_RIGHT")
         tooltip:SetText("Forever Map Notes", 1, 1, 1)
         tooltip:AddLine("Click to filter notes.", 0.8, 0.8, 0.8)

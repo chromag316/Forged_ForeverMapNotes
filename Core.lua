@@ -52,22 +52,28 @@ end
 
 -- Our own tooltip, so its darker background (like the map's own tooltips)
 -- never leaks into the shared GameTooltip.
-local TOOLTIP_BACKGROUND = { 0.06, 0.05, 0.09, 0.97 }
+-- Measured from the map's quest tooltips: a dark, slightly blue tone.
+local TOOLTIP_BACKGROUND = { 22 / 255, 18 / 255, 27 / 255, 1 }
 local tooltip
+
+local function ApplyTooltipBackground(self)
+    local r, g, b, a = unpack(TOOLTIP_BACKGROUND)
+    if self.NineSlice and self.NineSlice.SetCenterColor then
+        self.NineSlice:SetCenterColor(r, g, b, a)
+    elseif self.SetBackdropColor then
+        self:SetBackdropColor(r, g, b, a)
+    end
+end
 
 -- Returns the tooltip, cleared and anchored to owner (see GameTooltip:SetOwner).
 function ns:GetTooltip(owner, anchor, x, y)
     if not tooltip then
         tooltip = CreateFrame("GameTooltip", "ForgedForeverMapNotesTooltip", UIParent, "GameTooltipTemplate")
+        -- The template restores its default colors when shown, so the
+        -- background is set after its own OnShow.
+        tooltip:HookScript("OnShow", ApplyTooltipBackground)
     end
     tooltip:SetOwner(owner, anchor, x, y)
-    -- Set on every show: the template may restore its default colors.
-    local r, g, b, a = unpack(TOOLTIP_BACKGROUND)
-    if tooltip.NineSlice and tooltip.NineSlice.SetCenterColor then
-        tooltip.NineSlice:SetCenterColor(r, g, b, a)
-    elseif tooltip.SetBackdropColor then
-        tooltip:SetBackdropColor(r, g, b, a)
-    end
     return tooltip
 end
 
