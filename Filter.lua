@@ -148,8 +148,9 @@ end
 
 -- Button -------------------------------------------------------------------------
 
--- Round button in the bottom-left corner of the world map, built from the
--- same textures as the map's own tracking options button (top-left).
+-- Round button in the bottom-left corner of the world map, laid out exactly
+-- like the map's own tracking options button (WorldMapTrackingOptions-
+-- ButtonTemplate in Blizzard_WorldMap/Mainline/Blizzard_WorldMapTemplates.xml).
 function ns:SetupFilterButton()
     if ns.filterButton then return end
     local parent = WorldMapFrame.ScrollContainer or WorldMapFrame
@@ -161,12 +162,13 @@ function ns:SetupFilterButton()
     local background = button:CreateTexture(nil, "BACKGROUND")
     background:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
     background:SetSize(25, 25)
-    background:SetPoint("TOPLEFT", 3, -3) -- centred in the border's ring
+    background:SetPoint("TOPLEFT", 2, -4)
 
-    -- The icon fills the round background.
-    local icon = button:CreateTexture(nil, "BORDER")
+    -- Our note icon, clipped round, in the game icon's spot and size.
+    local icon = button:CreateTexture(nil, "ARTWORK")
     icon:SetTexture("Interface\\Icons\\INV_Misc_Note_01")
-    icon:SetAllPoints(background)
+    icon:SetSize(20, 20)
+    icon:SetPoint("TOPLEFT", 7, -6)
     icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     if button.CreateMaskTexture then
         local mask = button:CreateMaskTexture()
@@ -175,36 +177,23 @@ function ns:SetupFilterButton()
         icon:AddMaskTexture(mask)
     end
 
-    local border = button:CreateTexture(nil, "OVERLAY")
+    local border = button:CreateTexture(nil, "OVERLAY", nil, 1)
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
     border:SetSize(54, 54)
     border:SetPoint("TOPLEFT")
 
-    -- Hover, copied from the map's own button while hovered (see
-    -- tools/sample_button_hover.py): its ring turns pale and a blue band
-    -- shows inside it, thicker at the bottom. One texture drawn over the
-    -- border, centred on the ring. It covers 32 screen pixels of that
-    -- screenshot, where the map drew its buttons at about 1.18 pixels per
-    -- unit; size and offset were fitted to our ring in a screenshot.
-    local hover = button:CreateTexture(nil, "OVERLAY", nil, 7)
-    hover:SetTexture(TEXTURES .. "ButtonHover")
-    hover:SetSize(29.5, 29.5)
-    hover:SetPoint("CENTER", background, "CENTER", 1, -1.75)
-    hover:Hide()
+    -- The game's hover: its highlight added over the whole button.
+    button:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD")
 
-    -- Nudge the icon while pressed, like the game's button.
+    -- The game swaps to a darker "pressed" icon; ours is darkened instead.
     button:SetScript("OnMouseDown", function()
-        icon:ClearAllPoints()
-        icon:SetPoint("TOPLEFT", background, "TOPLEFT", 1, -1)
-        icon:SetPoint("BOTTOMRIGHT", background, "BOTTOMRIGHT", 1, -1)
+        icon:SetVertexColor(0.65, 0.65, 0.65)
     end)
     button:SetScript("OnMouseUp", function()
-        icon:ClearAllPoints()
-        icon:SetAllPoints(background)
+        icon:SetVertexColor(1, 1, 1)
     end)
     button:SetScript("OnClick", ToggleFilterMenu)
     button:SetScript("OnEnter", function(self)
-        hover:Show()
         if IsMenuOpen() then return end -- the menu already says what it does
         local tooltip = ns:GetTooltip(self, "ANCHOR_RIGHT")
         tooltip:SetText("Forever Map Notes", 1, 1, 1)
@@ -213,7 +202,6 @@ function ns:SetupFilterButton()
         ns:ShowTooltip()
     end)
     button:SetScript("OnLeave", function()
-        hover:Hide()
         ns:HideTooltip()
     end)
     ns.filterButton = button
