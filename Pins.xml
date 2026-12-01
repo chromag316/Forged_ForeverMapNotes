@@ -1,9 +1,10 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
-    <!-- A round dark disc with a bronze ring, the note's icon in the middle
-         and a soft shadow, like the game's own map pins. The textures are
-         64x64 drawn at 24x24 (see tools/make_pin_textures.py); the dark disc
-         is about 20 px wide, so the round icon leaves a thin dark margin.
-         The glow is shown while the pin is hovered. -->
+    <!-- A dark disc with a thin gold ring, the note's icon in the middle and
+         a soft shadow, like the game's own map pins. The textures are 64x64
+         drawn at 24x24 (see tools/make_pin_textures.py); the disc is about
+         20 px wide, so the round icon leaves a thin dark margin. While the
+         pin is hovered a yellow halo shows around it and a white glow inside
+         the ring. -->
     <Frame name="ForgedForeverMapNotesPinTemplate" mixin="ForgedForeverMapNotesPinMixin" enableMouse="true" virtual="true">
         <Size x="24" y="24"/>
         <Layers>
@@ -11,7 +12,13 @@
                 <Texture parentKey="Shadow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinShadow">
                     <Size x="24" y="24"/>
                     <Anchors>
-                        <Anchor point="CENTER" x="1.5" y="-1.5"/>
+                        <Anchor point="CENTER" x="0.5" y="-1"/>
+                    </Anchors>
+                </Texture>
+                <Texture parentKey="Glow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinGlow" alphaMode="ADD" hidden="true" textureSubLevel="1">
+                    <Size x="48" y="48"/>
+                    <Anchors>
+                        <Anchor point="CENTER"/>
                     </Anchors>
                 </Texture>
             </Layer>
@@ -27,12 +34,7 @@
                 </Texture>
             </Layer>
             <Layer level="OVERLAY">
-                <Texture parentKey="Glow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinGlow" alphaMode="ADD" hidden="true">
-                    <Size x="36" y="36"/>
-                    <Anchors>
-                        <Anchor point="CENTER"/>
-                    </Anchors>
-                </Texture>
+                <Texture parentKey="InnerGlow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinInnerGlow" hidden="true" setAllPoints="true"/>
             </Layer>
         </Layers>
         <!-- No OnEnter/OnLeave/OnMouseUp here: the map canvas installs its

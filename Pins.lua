@@ -50,14 +50,19 @@ function ns:ShowNoteTooltip(owner, note, compact)
     GameTooltip:Show()
 end
 
+function ForgedForeverMapNotesPinMixin:SetHighlighted(on)
+    self.Glow:SetShown(on)
+    self.InnerGlow:SetShown(on)
+end
+
 function ForgedForeverMapNotesPinMixin:OnMouseEnter()
-    self.Glow:Show()
+    self:SetHighlighted(true)
     ns:ShowNoteTooltip(self, self.note)
     ns.hoveredPin = self
 end
 
 function ForgedForeverMapNotesPinMixin:OnMouseLeave()
-    self.Glow:Hide()
+    self:SetHighlighted(false)
     GameTooltip:Hide()
     if ns.hoveredPin == self then
         ns.hoveredPin = nil
@@ -65,7 +70,7 @@ function ForgedForeverMapNotesPinMixin:OnMouseLeave()
 end
 
 function ForgedForeverMapNotesPinMixin:OnReleased()
-    self.Glow:Hide()
+    self:SetHighlighted(false)
     if ns.hoveredPin == self then
         ns.hoveredPin = nil
         GameTooltip:Hide()
