@@ -15,7 +15,9 @@
                         <Anchor point="CENTER" x="0.5" y="-1"/>
                     </Anchors>
                 </Texture>
-                <Texture parentKey="Glow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinGlow" alphaMode="ADD" hidden="true" textureSubLevel="1">
+            </Layer>
+            <Layer level="BACKGROUND" textureSubLevel="1">
+                <Texture parentKey="Glow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinGlow" alphaMode="ADD" hidden="true">
                     <Size x="48" y="48"/>
                     <Anchors>
                         <Anchor point="CENTER"/>
