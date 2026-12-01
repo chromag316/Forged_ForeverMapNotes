@@ -180,27 +180,16 @@ function ns:SetupFilterButton()
     border:SetSize(54, 54)
     border:SetPoint("TOPLEFT")
 
-    -- Hover, like the map's own button: the game's highlight added over the
-    -- whole button turns its ring pale and lays a blue band inside it. Our
-    -- icon fills the circle (the game's sits on a dark background), so the
-    -- highlight is limited to the ring and the band inside is drawn as a
-    -- texture sampled from the game's button.
-    local band = button:CreateTexture(nil, "ARTWORK")
-    band:SetTexture(TEXTURES .. "ButtonHover")
-    band:SetAllPoints(background)
-    band:Hide()
-
-    local ringHighlight = button:CreateTexture(nil, "OVERLAY", nil, 7)
-    ringHighlight:SetTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
-    ringHighlight:SetBlendMode("ADD")
-    ringHighlight:SetAllPoints()
-    ringHighlight:Hide()
-    if button.CreateMaskTexture then
-        local mask = button:CreateMaskTexture()
-        mask:SetTexture(TEXTURES .. "ButtonRingMask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-        mask:SetAllPoints(button)
-        ringHighlight:AddMaskTexture(mask)
-    end
+    -- Hover, copied from the map's own button while hovered (see
+    -- tools/sample_button_hover.py): its ring turns pale and a blue band
+    -- shows inside it, thicker at the bottom. One texture drawn over the
+    -- border, 32x32 px centred on the ring (the ring's centre is a little
+    -- left of and above the background's).
+    local hover = button:CreateTexture(nil, "OVERLAY", nil, 7)
+    hover:SetTexture(TEXTURES .. "ButtonHover")
+    hover:SetSize(32, 32)
+    hover:SetPoint("CENTER", background, "CENTER", -0.4, 0.3)
+    hover:Hide()
 
     -- Nudge the icon while pressed, like the game's button.
     button:SetScript("OnMouseDown", function()
@@ -214,8 +203,7 @@ function ns:SetupFilterButton()
     end)
     button:SetScript("OnClick", ToggleFilterMenu)
     button:SetScript("OnEnter", function(self)
-        band:Show()
-        ringHighlight:Show()
+        hover:Show()
         if IsMenuOpen() then return end -- the menu already says what it does
         local tooltip = ns:GetTooltip(self, "ANCHOR_RIGHT")
         tooltip:SetText("Forever Map Notes", 1, 1, 1)
@@ -224,8 +212,7 @@ function ns:SetupFilterButton()
         ns:ShowTooltip()
     end)
     button:SetScript("OnLeave", function()
-        band:Hide()
-        ringHighlight:Hide()
+        hover:Hide()
         ns:HideTooltip()
     end)
     ns.filterButton = button
