@@ -48,6 +48,35 @@ function ns:Debug(msg)
     end
 end
 
+-- Tooltip ---------------------------------------------------------------------
+
+-- Our own tooltip, so its darker background (like the map's own tooltips)
+-- never leaks into the shared GameTooltip.
+local TOOLTIP_BACKGROUND = { 0.06, 0.05, 0.09, 0.97 }
+local tooltip
+
+-- Returns the tooltip, cleared and anchored to owner (see GameTooltip:SetOwner).
+function ns:GetTooltip(owner, anchor, x, y)
+    if not tooltip then
+        tooltip = CreateFrame("GameTooltip", "ForgedForeverMapNotesTooltip", UIParent, "GameTooltipTemplate")
+    end
+    tooltip:SetOwner(owner, anchor, x, y)
+    -- Set on every show: the template may restore its default colors.
+    local r, g, b, a = unpack(TOOLTIP_BACKGROUND)
+    if tooltip.NineSlice and tooltip.NineSlice.SetCenterColor then
+        tooltip.NineSlice:SetCenterColor(r, g, b, a)
+    elseif tooltip.SetBackdropColor then
+        tooltip:SetBackdropColor(r, g, b, a)
+    end
+    return tooltip
+end
+
+function ns:HideTooltip()
+    if tooltip then
+        tooltip:Hide()
+    end
+end
+
 local function ApplyDefaults(db, defaults)
     for key, value in pairs(defaults) do
         if db[key] == nil then

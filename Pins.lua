@@ -31,28 +31,29 @@ end
 -- coordinates and the edit hint (used on the minimap).
 function ns:ShowNoteTooltip(owner, note, compact)
     local category = ns.CATEGORY_BY_KEY[note.category] or ns.CATEGORY_BY_KEY.note
+    local tooltip
     if compact then
-        GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+        tooltip = ns:GetTooltip(owner, "ANCHOR_RIGHT")
     else
         -- Follows the pointer while the pin is hovered, like quest pins.
-        GameTooltip:SetOwner(owner, "ANCHOR_CURSOR_RIGHT", 5, 2)
+        tooltip = ns:GetTooltip(owner, "ANCHOR_CURSOR_RIGHT", 5, 2)
     end
-    GameTooltip:SetText(note.title ~= "" and note.title or category.label, 1, 1, 1)
-    GameTooltip:AddLine(category.label, 0.6, 0.8, 1)
+    tooltip:SetText(note.title ~= "" and note.title or category.label, 1, 1, 1)
+    tooltip:AddLine(category.label, 0.6, 0.8, 1)
     if note.items then
         for i, name in ipairs(note.items) do
             if i > MAX_TOOLTIP_ITEMS then
-                GameTooltip:AddLine(("+%d more"):format(#note.items - MAX_TOOLTIP_ITEMS), 0.7, 0.7, 0.7)
+                tooltip:AddLine(("+%d more"):format(#note.items - MAX_TOOLTIP_ITEMS), 0.7, 0.7, 0.7)
                 break
             end
-            GameTooltip:AddLine(name, 1, 0.82, 0)
+            tooltip:AddLine(name, 1, 0.82, 0)
         end
     end
     if not compact then
-        GameTooltip:AddLine(("%.1f, %.1f"):format(note.x * 100, note.y * 100), 0.8, 0.8, 0.8)
-        GameTooltip:AddLine("Right-click to edit", 0.5, 0.5, 0.5)
+        tooltip:AddLine(("%.1f, %.1f"):format(note.x * 100, note.y * 100), 0.8, 0.8, 0.8)
+        tooltip:AddLine("Right-click to edit", 0.5, 0.5, 0.5)
     end
-    GameTooltip:Show()
+    tooltip:Show()
 end
 
 function ForgedForeverMapNotesPinMixin:SetHighlighted(on)
@@ -68,7 +69,7 @@ end
 
 function ForgedForeverMapNotesPinMixin:OnMouseLeave()
     self:SetHighlighted(false)
-    GameTooltip:Hide()
+    ns:HideTooltip()
     if ns.hoveredPin == self then
         ns.hoveredPin = nil
     end
@@ -78,7 +79,7 @@ function ForgedForeverMapNotesPinMixin:OnReleased()
     self:SetHighlighted(false)
     if ns.hoveredPin == self then
         ns.hoveredPin = nil
-        GameTooltip:Hide()
+        ns:HideTooltip()
     end
 end
 

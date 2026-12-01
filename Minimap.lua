@@ -50,7 +50,7 @@ local function GetPin(index)
             pin:SetMouseClickEnabled(false)
         end
         pin:SetScript("OnEnter", OnPinEnter)
-        pin:SetScript("OnLeave", GameTooltip_Hide)
+        pin:SetScript("OnLeave", function() ns:HideTooltip() end)
         pins[index] = pin
     end
     return pin
