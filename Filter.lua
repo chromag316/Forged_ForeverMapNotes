@@ -34,9 +34,6 @@ end
 
 local ICON_MASK = "Interface\\AddOns\\" .. addonName .. "\\Textures\\PinMask"
 local HOVER_TEXTURE = "Interface\\AddOns\\" .. addonName .. "\\Textures\\ButtonHover"
-local ICON_SIZE = 16 -- leaves room for the blue hover ring around it
--- The note art sits low in its icon, so it is raised to look centred.
-local ICON_X, ICON_Y = 0, 1
 
 -- Round button in the bottom-left corner of the world map, built from the
 -- same textures as the map's own tracking options button (top-left).
@@ -53,16 +50,11 @@ function ns:SetupFilterButton()
     background:SetSize(25, 25)
     background:SetPoint("TOPLEFT", 3, -3) -- centred in the border's ring
 
-    -- Blue ring inside the gold border while hovered, under the icon.
-    local hover = button:CreateTexture(nil, "BORDER")
-    hover:SetTexture(HOVER_TEXTURE)
-    hover:SetAllPoints(background)
-    hover:Hide()
-
-    local icon = button:CreateTexture(nil, "ARTWORK")
+    -- The icon fills the round background; the blue hover ring is drawn
+    -- over its edge.
+    local icon = button:CreateTexture(nil, "BORDER")
     icon:SetTexture("Interface\\Icons\\INV_Misc_Note_01")
-    icon:SetSize(ICON_SIZE, ICON_SIZE)
-    icon:SetPoint("CENTER", background, "CENTER", ICON_X, ICON_Y)
+    icon:SetAllPoints(background)
     icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     if button.CreateMaskTexture then
         local mask = button:CreateMaskTexture()
@@ -71,6 +63,11 @@ function ns:SetupFilterButton()
         icon:AddMaskTexture(mask)
     end
 
+    local hover = button:CreateTexture(nil, "ARTWORK")
+    hover:SetTexture(HOVER_TEXTURE)
+    hover:SetAllPoints(background)
+    hover:Hide()
+
     local border = button:CreateTexture(nil, "OVERLAY")
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
     border:SetSize(54, 54)
@@ -78,10 +75,13 @@ function ns:SetupFilterButton()
 
     -- Nudge the icon while pressed, like the game's button.
     button:SetScript("OnMouseDown", function()
-        icon:SetPoint("CENTER", background, "CENTER", ICON_X + 1, ICON_Y - 1)
+        icon:ClearAllPoints()
+        icon:SetPoint("TOPLEFT", background, "TOPLEFT", 1, -1)
+        icon:SetPoint("BOTTOMRIGHT", background, "BOTTOMRIGHT", 1, -1)
     end)
     button:SetScript("OnMouseUp", function()
-        icon:SetPoint("CENTER", background, "CENTER", ICON_X, ICON_Y)
+        icon:ClearAllPoints()
+        icon:SetAllPoints(background)
     end)
     button:SetScript("OnClick", ShowFilterMenu)
     button:SetScript("OnEnter", function(self)
