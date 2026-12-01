@@ -8,9 +8,22 @@ local ICON_MASK = "Interface\\AddOns\\" .. addonName .. "\\Textures\\PinMask"
 
 ForgedForeverMapNotesPinMixin = CreateFromMixins(MapCanvasPinMixin)
 
+-- Our icon covers this share of the quest disc's width (the dark middle).
+local ICON_SHARE = 0.55
+
 function ForgedForeverMapNotesPinMixin:OnLoad()
     self:UseFrameLevelType("PIN_FRAME_LEVEL_AREA_POI")
-    self:SetScalingLimits(1, 1.0, 1.2)
+    -- Same scaling as the map's quest pins.
+    if self.SetDefaultMapPinScale then
+        self:SetDefaultMapPinScale()
+    else
+        self:SetScalingLimits(1, 1.0, 1.2)
+    end
+    local info = C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo("UI-QuestPoi-QuestNumber")
+    if info and info.width and info.width > 0 then
+        local size = math.floor(info.width * ICON_SHARE + 0.5)
+        self.Icon:SetSize(size, size)
+    end
     -- Crop the icon's baked-in border and clip it to a circle.
     self.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     if self.CreateMaskTexture then
@@ -56,9 +69,21 @@ function ns:ShowNoteTooltip(owner, note, compact)
     ns:ShowTooltip()
 end
 
+-- Hover, like a quest pin: the inner glow plus the link glow around it.
 function ForgedForeverMapNotesPinMixin:SetHighlighted(on)
-    self.Glow:SetShown(on)
-    self.InnerGlow:SetShown(on)
+    self.HighlightTexture:SetShown(on)
+    self.LinkGlow:SetShown(on)
+end
+
+-- Pressed, like a quest pin: the pressed disc, and the icon 1 px down-right.
+function ForgedForeverMapNotesPinMixin:SetPushed(on)
+    self.NormalTexture:SetShown(not on)
+    self.PushedTexture:SetShown(on)
+    self.Icon:SetPoint("CENTER", on and 1 or 0, on and -1 or 0)
+end
+
+function ForgedForeverMapNotesPinMixin:OnMouseDown()
+    self:SetPushed(true)
 end
 
 function ForgedForeverMapNotesPinMixin:OnMouseEnter()
@@ -77,6 +102,7 @@ end
 
 function ForgedForeverMapNotesPinMixin:OnReleased()
     self:SetHighlighted(false)
+    self:SetPushed(false)
     if ns.hoveredPin == self then
         ns.hoveredPin = nil
         ns:HideTooltip()
@@ -84,6 +110,7 @@ function ForgedForeverMapNotesPinMixin:OnReleased()
 end
 
 function ForgedForeverMapNotesPinMixin:OnMouseUp(button)
+    self:SetPushed(false)
     if button == "RightButton" then
         ns:ShowEditDialog(self.mapID, self.noteID)
     end

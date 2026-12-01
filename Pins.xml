@@ -1,48 +1,53 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
-    <!-- A dark disc with a thin gold ring, the note's icon in the middle and
-         a soft shadow, like the game's own map pins. The textures are 64x64
-         drawn at 24x24 (see tools/make_pin_textures.py); the disc is about
-         20 px wide, so the round icon leaves a thin dark margin. While the
-         pin is hovered a yellow halo shows around it and a white glow inside
-         the ring. -->
+    <!-- Built like the map's quest pins (POIButtonTemplate in
+         Blizzard_POIButton/POIButton.xml and QuestPinTemplate in
+         Blizzard_SharedMapDataProviders/QuestDataProvider.xml): a 20x20
+         frame with the quest disc drawn at its atlas size, our icon on top,
+         the quest inner glow while hovered and the quest link glow around
+         it. The pressed disc and icon offset are set in Pins.lua. -->
     <Frame name="ForgedForeverMapNotesPinTemplate" mixin="ForgedForeverMapNotesPinMixin" enableMouse="true" virtual="true">
-        <Size x="24" y="24"/>
+        <Size x="20" y="20"/>
         <Layers>
-            <Layer level="BACKGROUND">
-                <Texture parentKey="Shadow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinShadow">
-                    <Size x="24" y="24"/>
-                    <Anchors>
-                        <Anchor point="CENTER" x="0.5" y="-1"/>
-                    </Anchors>
-                </Texture>
-            </Layer>
-            <Layer level="BACKGROUND" textureSubLevel="1">
-                <Texture parentKey="Glow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinGlow" alphaMode="ADD" hidden="true">
-                    <Size x="48" y="48"/>
+            <Layer level="BACKGROUND" textureSubLevel="-1">
+                <Texture parentKey="LinkGlow" atlas="ui-questpoi-outerglow" alphaMode="ADD" hidden="true">
+                    <Size x="75" y="75"/>
                     <Anchors>
                         <Anchor point="CENTER"/>
                     </Anchors>
                 </Texture>
             </Layer>
-            <Layer level="BORDER">
-                <Texture parentKey="Frame" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinFrame" setAllPoints="true"/>
-            </Layer>
             <Layer level="ARTWORK">
+                <Texture parentKey="NormalTexture" atlas="UI-QuestPoi-QuestNumber" useAtlasSize="true">
+                    <Anchors>
+                        <Anchor point="CENTER"/>
+                    </Anchors>
+                </Texture>
+                <Texture parentKey="PushedTexture" atlas="UI-QuestPoi-QuestNumber-Pressed" useAtlasSize="true" hidden="true">
+                    <Anchors>
+                        <Anchor point="CENTER"/>
+                    </Anchors>
+                </Texture>
+            </Layer>
+            <Layer level="ARTWORK" textureSubLevel="1">
                 <Texture parentKey="Icon">
-                    <Size x="16" y="16"/>
+                    <Size x="14" y="14"/>
                     <Anchors>
                         <Anchor point="CENTER"/>
                     </Anchors>
                 </Texture>
             </Layer>
             <Layer level="OVERLAY">
-                <Texture parentKey="InnerGlow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinInnerGlow" hidden="true" setAllPoints="true"/>
+                <Texture parentKey="HighlightTexture" atlas="UI-QuestPoi-InnerGlow" useAtlasSize="true" alphaMode="ADD" hidden="true">
+                    <Anchors>
+                        <Anchor point="CENTER"/>
+                    </Anchors>
+                </Texture>
             </Layer>
         </Layers>
         <!-- No OnEnter/OnLeave/OnMouseUp here: the map canvas installs its
-             own and calls the mixin's OnMouseEnter/OnMouseLeave/OnMouseUp.
-             It asserts these are unset when it creates a pin, and that
-             error broke the first pin drawn after a reload. -->
+             own and calls the mixin's OnMouseEnter/OnMouseLeave/OnMouseDown/
+             OnMouseUp. It asserts these are unset when it creates a pin, and
+             that error broke the first pin drawn after a reload. -->
         <Scripts>
             <OnLoad method="OnLoad"/>
         </Scripts>

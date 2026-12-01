@@ -185,11 +185,13 @@ function ns:SetupFilterButton()
     -- The game's hover: its highlight added over the whole button.
     button:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD")
 
-    -- The game swaps to a darker "pressed" icon; ours is darkened instead.
+    -- While pressed the icon moves 1 px down-right and darkens a little.
     button:SetScript("OnMouseDown", function()
+        icon:SetPoint("TOPLEFT", 8, -7)
         icon:SetVertexColor(0.65, 0.65, 0.65)
     end)
     button:SetScript("OnMouseUp", function()
+        icon:SetPoint("TOPLEFT", 7, -6)
         icon:SetVertexColor(1, 1, 1)
     end)
     button:SetScript("OnClick", ToggleFilterMenu)
