@@ -8,8 +8,9 @@ local ICON_MASK = "Interface\\AddOns\\" .. addonName .. "\\Textures\\PinMask"
 
 ForgedForeverMapNotesPinMixin = CreateFromMixins(MapCanvasPinMixin)
 
--- Our icon covers this share of the quest disc's width (the dark middle).
-local ICON_SHARE = 0.55
+-- Our icon covers this share of the quest disc's width, leaving the disc's
+-- dark edge inside the gold ring visible like on the quest pins.
+local ICON_SHARE = 0.45
 
 function ForgedForeverMapNotesPinMixin:OnLoad()
     self:UseFrameLevelType("PIN_FRAME_LEVEL_AREA_POI")
