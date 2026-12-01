@@ -3,7 +3,7 @@
 ## Notes: Personal map notes and gathering node log for the world map.
 ## Author: Chromag
 ## Version: 1.0.4
-## IconTexture: Interface\Icons\INV_Misc_Note_01
+## IconTexture: Interface\AddOns\Forged_ForeverMapNotes\Textures\Icon
 ## SavedVariables: ForgedForeverMapNotesDB
 ## SavedVariablesPerCharacter: ForgedForeverMapNotesCharDB
 
