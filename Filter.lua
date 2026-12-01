@@ -25,16 +25,50 @@ local function ShowFilterMenu(owner)
     end)
 end
 
--- Small button in the bottom-left corner of the world map.
+local ICON_MASK = "Interface\\AddOns\\" .. addonName .. "\\Textures\\PinMask"
+local ICON_POINT = 6 -- icon offset from the top-left; 1 px further while pressed
+
+-- Round button in the bottom-left corner of the world map, built from the
+-- same textures as the map's own tracking options button (top-left).
 function ns:SetupFilterButton()
     if ns.filterButton then return end
     local parent = WorldMapFrame.ScrollContainer or WorldMapFrame
     local button = CreateFrame("Button", nil, parent)
-    button:SetSize(24, 24)
-    button:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", 8, 8)
+    button:SetSize(32, 32)
+    button:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", 4, 4)
     button:SetFrameLevel(parent:GetFrameLevel() + 20)
-    button:SetNormalTexture("Interface\\Icons\\INV_Misc_Note_01")
-    button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+
+    local background = button:CreateTexture(nil, "BACKGROUND")
+    background:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
+    background:SetSize(25, 25)
+    background:SetPoint("TOPLEFT", 2, -4)
+
+    local icon = button:CreateTexture(nil, "ARTWORK")
+    icon:SetTexture("Interface\\Icons\\INV_Misc_Note_01")
+    icon:SetSize(20, 20)
+    icon:SetPoint("TOPLEFT", ICON_POINT, -ICON_POINT)
+    icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    if button.CreateMaskTexture then
+        local mask = button:CreateMaskTexture()
+        mask:SetTexture(ICON_MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+        mask:SetAllPoints(icon)
+        icon:AddMaskTexture(mask)
+    end
+
+    local border = button:CreateTexture(nil, "OVERLAY")
+    border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+    border:SetSize(54, 54)
+    border:SetPoint("TOPLEFT")
+
+    button:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD")
+
+    -- Nudge the icon while pressed, like the game's button.
+    button:SetScript("OnMouseDown", function()
+        icon:SetPoint("TOPLEFT", ICON_POINT + 1, -ICON_POINT - 1)
+    end)
+    button:SetScript("OnMouseUp", function()
+        icon:SetPoint("TOPLEFT", ICON_POINT, -ICON_POINT)
+    end)
     button:SetScript("OnClick", ShowFilterMenu)
     button:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
