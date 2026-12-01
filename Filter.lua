@@ -188,8 +188,8 @@ function ns:SetupFilterButton()
     -- unit; size and offset were fitted to our ring in a screenshot.
     local hover = button:CreateTexture(nil, "OVERLAY", nil, 7)
     hover:SetTexture(TEXTURES .. "ButtonHover")
-    hover:SetSize(28, 28)
-    hover:SetPoint("CENTER", background, "CENTER", 0.25, -1)
+    hover:SetSize(29.5, 29.5)
+    hover:SetPoint("CENTER", background, "CENTER", 1, -1.75)
     hover:Hide()
 
     -- Nudge the icon while pressed, like the game's button.
