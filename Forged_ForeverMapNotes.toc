@@ -1,8 +1,10 @@
 ## Interface: 16001
-## Title: Forged Forever Map Notes
+## Title: |cfff07d30Forged|r Forever Map Notes
 ## Notes: Personal map notes and gathering node log for the world map.
 ## Author: Chromag
-## Version: 1.0.3
+## Version: 1.0.4
+## Category: Map
+## IconTexture: Interface\Icons\INV_Misc_Note_01
 ## SavedVariables: ForgedForeverMapNotesDB
 ## SavedVariablesPerCharacter: ForgedForeverMapNotesCharDB
 
