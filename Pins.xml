@@ -1,9 +1,29 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!-- A round dark disc with a bronze ring, the note's icon in the middle
+         and a soft shadow, like the game's own map pins. The textures are
+         64x64 drawn at 24x24 (see tools/make_pin_textures.py); the dark disc
+         is about 19 px wide, so the round icon leaves a thin dark margin. -->
     <Frame name="ForgedForeverMapNotesPinTemplate" mixin="ForgedForeverMapNotesPinMixin" enableMouse="true" virtual="true">
-        <Size x="16" y="16"/>
+        <Size x="24" y="24"/>
         <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="Shadow" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinShadow">
+                    <Size x="24" y="24"/>
+                    <Anchors>
+                        <Anchor point="CENTER" x="1.5" y="-1.5"/>
+                    </Anchors>
+                </Texture>
+            </Layer>
+            <Layer level="BORDER">
+                <Texture parentKey="Frame" file="Interface\AddOns\Forged_ForeverMapNotes\Textures\PinFrame" setAllPoints="true"/>
+            </Layer>
             <Layer level="ARTWORK">
-                <Texture parentKey="Icon" setAllPoints="true"/>
+                <Texture parentKey="Icon">
+                    <Size x="15" y="15"/>
+                    <Anchors>
+                        <Anchor point="CENTER"/>
+                    </Anchors>
+                </Texture>
             </Layer>
         </Layers>
         <!-- No OnEnter/OnLeave/OnMouseUp here: the map canvas installs its

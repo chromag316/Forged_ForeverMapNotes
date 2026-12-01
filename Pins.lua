@@ -2,6 +2,7 @@ local addonName, ns = ...
 
 local PIN_TEMPLATE = "ForgedForeverMapNotesPinTemplate"
 local MAX_TOOLTIP_ITEMS = 20
+local ICON_MASK = "Interface\\AddOns\\" .. addonName .. "\\Textures\\PinMask"
 
 -- Pin ------------------------------------------------------------------------
 
@@ -10,6 +11,14 @@ ForgedForeverMapNotesPinMixin = CreateFromMixins(MapCanvasPinMixin)
 function ForgedForeverMapNotesPinMixin:OnLoad()
     self:UseFrameLevelType("PIN_FRAME_LEVEL_AREA_POI")
     self:SetScalingLimits(1, 1.0, 1.2)
+    -- Crop the icon's baked-in border and clip it to a circle.
+    self.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    if self.CreateMaskTexture then
+        local mask = self:CreateMaskTexture()
+        mask:SetTexture(ICON_MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+        mask:SetAllPoints(self.Icon)
+        self.Icon:AddMaskTexture(mask)
+    end
 end
 
 function ForgedForeverMapNotesPinMixin:OnAcquired(mapID, noteID, note)
