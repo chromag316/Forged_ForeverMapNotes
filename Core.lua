@@ -52,12 +52,21 @@ end
 
 -- Our own tooltip, so its darker background (like the map's own tooltips)
 -- never leaks into the shared GameTooltip.
--- Measured from the map's quest tooltips: a dark, slightly blue tone.
-local TOOLTIP_BACKGROUND = { 22 / 255, 18 / 255, 27 / 255, 1 }
+-- Blizzard's tooltip background color (TOOLTIP_DEFAULT_BACKGROUND_COLOR,
+-- 0.09, 0.09, 0.19). It tints the tooltip's background texture, so on screen
+-- it looks darker than these numbers.
 local tooltip
 
+local function GetTooltipBackground()
+    local color = TOOLTIP_DEFAULT_BACKGROUND_COLOR
+    if color and color.r then
+        return color.r, color.g, color.b, 1
+    end
+    return 0.09, 0.09, 0.19, 1
+end
+
 local function ApplyTooltipBackground(self)
-    local r, g, b, a = unpack(TOOLTIP_BACKGROUND)
+    local r, g, b, a = GetTooltipBackground()
     if self.NineSlice and self.NineSlice.SetCenterColor then
         self.NineSlice:SetCenterColor(r, g, b, a)
     elseif self.SetBackdropColor then
