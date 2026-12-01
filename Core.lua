@@ -65,6 +65,26 @@ local function ApplyTooltipBackground(self)
     end
 end
 
+-- Creates a frame with the tooltip's border and our tooltip background
+-- (used for the filter menu).
+function ns:CreateTooltipStyleFrame(name, parent)
+    local ok, frame = pcall(CreateFrame, "Frame", name, parent, "TooltipBackdropTemplate")
+    if not ok then
+        frame = CreateFrame("Frame", name, parent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+        if frame.SetBackdrop then
+            frame:SetBackdrop(GAME_TOOLTIP_BACKDROP_STYLE_DEFAULT or {
+                bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+                edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+                tile = true, tileSize = 16, edgeSize = 16,
+                insets = { left = 5, right = 5, top = 5, bottom = 5 },
+            })
+        end
+    end
+    ApplyTooltipBackground(frame)
+    frame:HookScript("OnShow", ApplyTooltipBackground)
+    return frame
+end
+
 -- Returns the tooltip, cleared and anchored to owner (see GameTooltip:SetOwner).
 function ns:GetTooltip(owner, anchor, x, y)
     if not tooltip then
