@@ -106,6 +106,21 @@ function ns:GetTooltip(owner, anchor, x, y)
     return tooltip
 end
 
+-- Shows the tooltip from ns:GetTooltip with our background. The game may
+-- restore its default colors after OnShow (it did on the map button's
+-- tooltip), so the color is set again now and on the next frame.
+function ns:ShowTooltip()
+    tooltip:Show()
+    ApplyTooltipBackground(tooltip)
+    if C_Timer and C_Timer.After then
+        C_Timer.After(0, function()
+            if tooltip:IsShown() then
+                ApplyTooltipBackground(tooltip)
+            end
+        end)
+    end
+end
+
 function ns:HideTooltip()
     if tooltip then
         tooltip:Hide()

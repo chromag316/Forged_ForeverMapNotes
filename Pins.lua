@@ -53,7 +53,7 @@ function ns:ShowNoteTooltip(owner, note, compact)
         tooltip:AddLine(("%.1f, %.1f"):format(note.x * 100, note.y * 100), 0.8, 0.8, 0.8)
         tooltip:AddLine("Right-click to edit", 0.5, 0.5, 0.5)
     end
-    tooltip:Show()
+    ns:ShowTooltip()
 end
 
 function ForgedForeverMapNotesPinMixin:SetHighlighted(on)
