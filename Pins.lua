@@ -31,7 +31,12 @@ end
 -- coordinates and the edit hint (used on the minimap).
 function ns:ShowNoteTooltip(owner, note, compact)
     local category = ns.CATEGORY_BY_KEY[note.category] or ns.CATEGORY_BY_KEY.note
-    GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+    if compact then
+        GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+    else
+        -- Follows the pointer while the pin is hovered, like quest pins.
+        GameTooltip:SetOwner(owner, "ANCHOR_CURSOR_RIGHT", 5, 2)
+    end
     GameTooltip:SetText(note.title ~= "" and note.title or category.label, 1, 1, 1)
     GameTooltip:AddLine(category.label, 0.6, 0.8, 1)
     if note.items then
