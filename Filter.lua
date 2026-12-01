@@ -183,12 +183,13 @@ function ns:SetupFilterButton()
     -- Hover, copied from the map's own button while hovered (see
     -- tools/sample_button_hover.py): its ring turns pale and a blue band
     -- shows inside it, thicker at the bottom. One texture drawn over the
-    -- border, 32x32 px centred on the ring (the ring's centre is a little
-    -- left of and above the background's).
+    -- border, centred on the ring. It covers 32 screen pixels of that
+    -- screenshot, where the map drew its buttons at about 1.18 pixels per
+    -- unit; size and offset were fitted to our ring in a screenshot.
     local hover = button:CreateTexture(nil, "OVERLAY", nil, 7)
     hover:SetTexture(TEXTURES .. "ButtonHover")
-    hover:SetSize(32, 32)
-    hover:SetPoint("CENTER", background, "CENTER", -0.4, 0.3)
+    hover:SetSize(27.5, 27.5)
+    hover:SetPoint("CENTER", background, "CENTER", -0.6, -0.35)
     hover:Hide()
 
     -- Nudge the icon while pressed, like the game's button.
