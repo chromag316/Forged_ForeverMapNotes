@@ -41,6 +41,22 @@ Only mining and herb notes are taken. Nodes already known (same name within
 0.5% of the map) are skipped, and new ones are added as a new batch that each
 account imports once. `--dry-run` reports counts without writing.
 
+## Releasing
+
+1. Bump `## Version:` in `Forged_ForeverMapNotes.toc`, then commit and push to `main`.
+2. Build the zip from the committed files. It holds a `Forged_ForeverMapNotes/`
+   folder that players extract into `Interface\AddOns`; `tools/` is not tracked
+   and `.gitignore` is left out:
+
+       git archive --format=zip --prefix=Forged_ForeverMapNotes/ -o Forged_ForeverMapNotes-<version>.zip HEAD -- . ':!.gitignore'
+
+3. Create the GitHub release, which also creates the `v<version>` tag on the
+   current `main` commit:
+
+       gh release create v<version> Forged_ForeverMapNotes-<version>.zip --target main --title "Forever Map Notes <version>" --notes "<what changed>"
+
+4. Delete the local zip.
+
 ## Known unknowns (beta)
 
 - `## Interface: 16001` is taken from third-party reports. Check with
