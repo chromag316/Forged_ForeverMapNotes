@@ -26,6 +26,18 @@ and enable it on the character select screen.
 Slash commands: `/fmn add <text>`, `/fmn show|hide <notes|mining|herb|treasure|recipes>`,
 `/fmn auto on|off`, `/fmn debug`, `/fmn count`.
 
+## Screenshots
+
+![Notes, mining and herb nodes on the Dun Morogh map](screenshots/screenshot-1.jpg)
+
+![Editing a map note](screenshots/screenshot-2.jpg)
+
+![The note button's menu: categories, minimap and auto-logging](screenshots/screenshot-3.jpg)
+
+![An herb node's tooltip](screenshots/screenshot-4.jpg)
+
+![A recipe vendor's tooltip with the recipes seen there](screenshots/screenshot-5.jpg)
+
 ## Sharing gathering nodes
 
 Players send their account's SavedVariables file:
@@ -45,10 +57,10 @@ account imports once. `--dry-run` reports counts without writing.
 
 1. Bump `## Version:` in `Forged_ForeverMapNotes.toc`, then commit and push to `main`.
 2. Build the zip from the committed files. It holds a `Forged_ForeverMapNotes/`
-   folder that players extract into `Interface\AddOns`; `tools/` is not tracked
-   and `.gitignore` is left out:
+   folder that players extract into `Interface\AddOns`; `tools/` is not tracked,
+   and `.gitignore` and `screenshots/` are left out:
 
-       git archive --format=zip --prefix=Forged_ForeverMapNotes/ -o Forged_ForeverMapNotes-<version>.zip HEAD -- . ':!.gitignore'
+       git archive --format=zip --prefix=Forged_ForeverMapNotes/ -o Forged_ForeverMapNotes-<version>.zip HEAD -- . ':!.gitignore' ':!screenshots'
 
 3. Create the GitHub release, which also creates the `v<version>` tag on the
    current `main` commit:
