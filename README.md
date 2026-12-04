@@ -69,11 +69,8 @@ account imports once. `--dry-run` reports counts without writing.
 
 4. Delete the local zip.
 
-## Known unknowns (beta)
+## Known issues
 
-- `## Interface: 16001` is taken from third-party reports. Check with
-  `/dump select(4, GetBuildInfo())` and update the `.toc` if it differs.
-- Saved variables reportedly don't persist in some beta builds, so notes may be lost
-  on logout until Blizzard fixes that.
-- Gathering detection matches English spell names in `Gathering.lua`. If a gather
-  isn't logged, run `/fmn debug`, gather once, and add the printed spell name.
+- Gathering detection matches English spell names in `Gathering.lua`, so gathers
+  aren't logged on clients in other languages. If a gather isn't logged, run
+  `/fmn debug`, gather once, and add the printed spell name.
