@@ -2,17 +2,17 @@ local addonName, ns = ...
 
 -- Shows the notes of the player's current map on the minimap.
 
-local PIN_SIZE = 12
 local DOT_SIZE = 5
 local DOT_TEXTURE = "Interface\\AddOns\\" .. addonName .. "\\Textures\\Dot"
 local UPDATE_INTERVAL = 0.05 -- seconds between position updates
 
--- Mining and herb notes are drawn as small colored dots, like the game's own
--- Find Minerals / Find Herbs dots; other notes show their icon.
+-- Notes are drawn as small dots, like the game's own Find Minerals / Find
+-- Herbs dots: mining gold, herbs green and every other note white.
 local DOT_COLORS = {
     mining = { 0.93, 0.71, 0 }, -- the mining tracking dot's gold
     herb   = { 0, 1, 0 },
 }
+local DEFAULT_DOT_COLOR = { 1, 1, 1 }
 
 -- Minimap diameter in yards per zoom level (Minimap:GetZoom() + 1).
 local MINIMAP_YARDS = {
@@ -36,14 +36,11 @@ local function GetPin(index)
     local pin = pins[index]
     if not pin then
         pin = CreateFrame("Frame", nil, Minimap)
-        pin:SetSize(PIN_SIZE, PIN_SIZE)
+        pin:SetSize(DOT_SIZE, DOT_SIZE)
         pin:SetFrameLevel(Minimap:GetFrameLevel() + 5)
-        pin.Icon = pin:CreateTexture(nil, "ARTWORK")
-        pin.Icon:SetAllPoints()
         pin.Dot = pin:CreateTexture(nil, "ARTWORK")
         pin.Dot:SetAllPoints()
         pin.Dot:SetTexture(DOT_TEXTURE)
-        pin.Dot:Hide()
         -- Hover only (tooltip); clicks go through to the minimap (e.g. ping).
         pin:EnableMouse(true)
         if pin.SetMouseClickEnabled then
@@ -160,18 +157,8 @@ local function UpdatePins()
             local pin = GetPin(active)
             if pin.note ~= note then
                 pin.note = note
-                local dot = DOT_COLORS[note.category]
-                if dot then
-                    pin:SetSize(DOT_SIZE, DOT_SIZE)
-                    pin.Dot:SetVertexColor(dot[1], dot[2], dot[3])
-                    pin.Dot:Show()
-                    pin.Icon:Hide()
-                else
-                    pin:SetSize(PIN_SIZE, PIN_SIZE)
-                    pin.Icon:SetTexture(ns:GetNoteIcon(note))
-                    pin.Icon:Show()
-                    pin.Dot:Hide()
-                end
+                local color = DOT_COLORS[note.category] or DEFAULT_DOT_COLOR
+                pin.Dot:SetVertexColor(color[1], color[2], color[3])
             end
             pin:ClearAllPoints()
             pin:SetPoint("CENTER", Minimap, "CENTER", x, y)
@@ -186,7 +173,7 @@ end
 -- Notes, filters or the setting changed.
 function ns:RefreshMinimap()
     dirty = true
-    -- A renamed note keeps its pin, so drop the cached note to reload icons.
+    -- An edited note keeps its pin, so drop the cached note to reload it.
     for _, pin in ipairs(pins) do
         pin.note = nil
     end
