@@ -149,8 +149,14 @@ end
 -- Coordinates ----------------------------------------------------------------------
 
 -- Left edge of the map's Cursor/Player coordinates, from the button's left
--- edge. The text is centred on the button vertically.
-local COORDS_X = 72
+-- edge.
+local COORDS_X = 40
+-- Bottom of the coordinates panel, from the button's bottom. The panel is a
+-- vertical layout (two 15 px rows above 3 px of padding) that shrinks when
+-- the Cursor row hides, so it's anchored at the bottom: two rows are centred
+-- on the button, and the Player row stays put when the Cursor row comes and
+-- goes.
+local COORDS_Y = -2
 
 -- The map's coordinates panel (WorldMapCoordsPanelTemplate in Blizzard_WorldMap)
 -- sits in the bottom-left corner, and its PostRefresh anchors it again on every
@@ -172,7 +178,7 @@ local function AlignCoordsPanel(button)
             return -- attached to one of the map's own frames
         end
         panel:ClearAllPoints()
-        panel:SetPoint("LEFT", button, "LEFT", COORDS_X, 0)
+        panel:SetPoint("BOTTOMLEFT", button, "BOTTOMLEFT", COORDS_X, COORDS_Y)
     end
     hooksecurefunc(panel, "PostRefresh", align)
     align()
