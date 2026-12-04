@@ -2,7 +2,7 @@
 
 `Forever Map Notes` is a standalone map notes addon for World of Warcraft Forever.
 
-It adds manual map notes, edit/delete dialogs, map coordinates, and automatic node notes for mining, herbalism, and treasure chests, plus vendors that sell recipes.
+It adds manual map notes, edit/delete dialogs, and automatic node notes for mining, herbalism, and treasure chests, plus vendors that sell recipes.
 
 ## Install
 

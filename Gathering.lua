@@ -65,7 +65,7 @@ local function LogGather(target, spellID)
         return
     end
 
-    LogNode(category, (target and target ~= "") and target or ns.CATEGORY_BY_KEY[category].label)
+    LogNode(category, (target and target ~= "") and target or ns.CATEGORY_BY_KEY[category].name)
 end
 
 local frame = CreateFrame("Frame")

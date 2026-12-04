@@ -1,11 +1,13 @@
 local addonName, ns = ...
 
+-- label names the category (filter menu, slash commands); name is one note
+-- of it (tooltips, default titles).
 ns.CATEGORIES = {
-    { key = "note",     label = "Notes",     icon = "Interface\\Icons\\INV_Misc_Note_01" },
-    { key = "mining",   label = "Mining",    icon = "Interface\\Icons\\Trade_Mining" },
-    { key = "herb",     label = "Herbalism", icon = "Interface\\Icons\\Trade_Herbalism" },
-    { key = "treasure", label = "Treasure",  icon = "Interface\\Icons\\INV_Box_01" },
-    { key = "recipe",   label = "Recipe Vendors", icon = "Interface\\Icons\\INV_Scroll_03" },
+    { key = "note",     label = "Notes",          name = "Note",          icon = "Interface\\Icons\\INV_Misc_Note_01" },
+    { key = "mining",   label = "Mining",         name = "Mining",        icon = "Interface\\Icons\\Trade_Mining" },
+    { key = "herb",     label = "Herbalism",      name = "Herbalism",     icon = "Interface\\Icons\\Trade_Herbalism" },
+    { key = "treasure", label = "Treasure",       name = "Treasure",      icon = "Interface\\Icons\\INV_Box_01" },
+    { key = "recipe",   label = "Recipe Vendors", name = "Recipe Vendor", icon = "Interface\\Icons\\INV_Scroll_03" },
 }
 
 ns.CATEGORY_BY_KEY = {}

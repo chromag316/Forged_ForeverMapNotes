@@ -41,8 +41,8 @@ function ForgedForeverMapNotesPinMixin:OnAcquired(mapID, noteID, note)
     self:SetPosition(note.x, note.y)
 end
 
--- Shared by the world map and minimap pins. compact leaves out the
--- coordinates and the edit hint (used on the minimap).
+-- Shared by the world map and minimap pins. compact leaves out the edit
+-- hint (used on the minimap).
 function ns:ShowNoteTooltip(owner, note, compact)
     local category = ns.CATEGORY_BY_KEY[note.category] or ns.CATEGORY_BY_KEY.note
     local tooltip
@@ -52,8 +52,8 @@ function ns:ShowNoteTooltip(owner, note, compact)
         -- Follows the pointer while the pin is hovered, like quest pins.
         tooltip = ns:GetTooltip(owner, "ANCHOR_CURSOR_RIGHT", 5, 2)
     end
-    tooltip:SetText(note.title ~= "" and note.title or category.label, 1, 1, 1)
-    tooltip:AddLine(category.label, 0.6, 0.8, 1)
+    tooltip:SetText(note.title ~= "" and note.title or category.name, 1, 1, 1)
+    tooltip:AddLine(category.name, 0.6, 0.8, 1)
     if note.items then
         for i, name in ipairs(note.items) do
             if i > MAX_TOOLTIP_ITEMS then
@@ -64,7 +64,6 @@ function ns:ShowNoteTooltip(owner, note, compact)
         end
     end
     if not compact then
-        tooltip:AddLine(("%.1f, %.1f"):format(note.x * 100, note.y * 100), 0.8, 0.8, 0.8)
         tooltip:AddLine("Right-click to edit", 0.5, 0.5, 0.5)
     end
     ns:ShowTooltip()

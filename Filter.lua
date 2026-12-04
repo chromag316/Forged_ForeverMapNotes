@@ -146,6 +146,38 @@ local function ToggleFilterMenu(button)
     menu:Show()
 end
 
+-- Coordinates ----------------------------------------------------------------------
+
+-- Left edge of the map's Cursor/Player coordinates, from the button's left
+-- edge. The text is centred on the button vertically.
+local COORDS_X = 72
+
+-- The map's coordinates panel (WorldMapCoordsPanelTemplate in Blizzard_WorldMap)
+-- sits in the bottom-left corner, and its PostRefresh anchors it again on every
+-- map refresh. Unless it's next to one of the map's own bottom-left frames,
+-- move it beside our button instead.
+local function AlignCoordsPanel(button)
+    local panel
+    for _, frame in ipairs(WorldMapFrame.overlayFrames or {}) do
+        if frame.CursorCoords and frame.PlayerCoords and frame.PostRefresh then
+            panel = frame
+            break
+        end
+    end
+    if not panel then return end
+    local function align()
+        local _, relativeTo = panel:GetPoint(1)
+        if relativeTo and relativeTo ~= button and relativeTo ~= panel:GetParent()
+                and relativeTo ~= button:GetParent() then
+            return -- attached to one of the map's own frames
+        end
+        panel:ClearAllPoints()
+        panel:SetPoint("LEFT", button, "LEFT", COORDS_X, 0)
+    end
+    hooksecurefunc(panel, "PostRefresh", align)
+    align()
+end
+
 -- Button -------------------------------------------------------------------------
 
 -- Round button in the bottom-left corner of the world map, laid out exactly
@@ -207,4 +239,5 @@ function ns:SetupFilterButton()
         ns:HideTooltip()
     end)
     ns.filterButton = button
+    AlignCoordsPanel(button)
 end
