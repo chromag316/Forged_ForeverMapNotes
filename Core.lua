@@ -172,12 +172,39 @@ end
 
 local ImportKnownNodes -- defined below, after the note helpers it uses
 
+-- Removes auto-logged notes (every category but plain notes) saved on a world
+-- or continent map, from before logging skipped those maps. Plain notes stay:
+-- the player may have put them there on purpose. Runs every load; it's a
+-- no-op once settled.
+local function RemoveOverviewLogs()
+    local removed = 0
+    for _, store in ipairs({ ns.db, ns.charDB }) do
+        for mapID, notes in pairs(store.notes) do
+            if ns:IsOverviewMap(mapID) then
+                for noteID, note in pairs(notes) do
+                    if note.category ~= "note" then
+                        notes[noteID] = nil
+                        removed = removed + 1
+                    end
+                end
+                if next(notes) == nil then
+                    store.notes[mapID] = nil
+                end
+            end
+        end
+    end
+    if removed > 0 then
+        ns:Print(("Removed %d gathering note(s) saved on a continent map."):format(removed))
+    end
+end
+
 local function InitDB()
     ForgedForeverMapNotesDB = ApplyDefaults(ForgedForeverMapNotesDB or {}, DEFAULTS)
     ForgedForeverMapNotesCharDB = ApplyDefaults(ForgedForeverMapNotesCharDB or {}, CHAR_DEFAULTS)
     ns.db = ForgedForeverMapNotesDB
     ns.charDB = ForgedForeverMapNotesCharDB
     MigrateNotes()
+    RemoveOverviewLogs()
     ImportKnownNodes()
 end
 
@@ -310,6 +337,22 @@ function ns:GetPlayerPosition()
     local pos = C_Map.GetPlayerMapPosition(mapID, "player")
     if not pos then return end -- e.g. inside instances
     local x, y = pos:GetXY()
+    return mapID, x, y
+end
+
+-- True for the world and continent maps, which cover many zones. The game
+-- sometimes reports one of them as the player's map (e.g. in a spot without a
+-- zone map of its own); a node logged there would show on the overview map.
+function ns:IsOverviewMap(mapID)
+    local info = C_Map.GetMapInfo(mapID)
+    local zone = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3
+    return info ~= nil and info.mapType ~= nil and info.mapType < zone
+end
+
+-- The player's position for auto-logged notes, or nil on an overview map.
+function ns:GetLogPosition()
+    local mapID, x, y = ns:GetPlayerPosition()
+    if not mapID or ns:IsOverviewMap(mapID) then return end
     return mapID, x, y
 end
 

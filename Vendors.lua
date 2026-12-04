@@ -70,7 +70,7 @@ local function LogVendor()
     local recipes = ScanRecipes()
     if #recipes == 0 then return end
 
-    local mapID, x, y = ns:GetPlayerPosition()
+    local mapID, x, y = ns:GetLogPosition()
     if not mapID then return end
 
     local vendor = UnitName("npc") or "Recipe vendor"

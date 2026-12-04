@@ -42,7 +42,7 @@ local function GetSpellName(spellID)
 end
 
 local function LogNode(category, title)
-    local mapID, x, y = ns:GetPlayerPosition()
+    local mapID, x, y = ns:GetLogPosition()
     if not mapID then return end
 
     if ns:HasNoteNear(mapID, x, y, category, title, DUPLICATE_RADIUS) then
