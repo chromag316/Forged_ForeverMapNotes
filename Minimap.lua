@@ -7,10 +7,12 @@ local DOT_TEXTURE = "Interface\\AddOns\\" .. addonName .. "\\Textures\\Dot"
 local UPDATE_INTERVAL = 0.05 -- seconds between position updates
 
 -- Notes are drawn as small dots, like the game's own Find Minerals / Find
--- Herbs dots: mining gold, herbs green and every other note white.
+-- Herbs dots: mining gold, herbs green, recipe vendors blue and every other
+-- note white.
 local DOT_COLORS = {
     mining = { 0.93, 0.71, 0 }, -- the mining tracking dot's gold
     herb   = { 0.25, 0.9, 0.25 },
+    recipe = { 0.25, 0.55, 1 }, -- close to the blue of player names
 }
 local DEFAULT_DOT_COLOR = { 1, 1, 1 }
 
