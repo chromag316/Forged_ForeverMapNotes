@@ -1,8 +1,8 @@
 local addonName, ns = ...
 
 -- Our page in the game's Options window (Esc > Options > AddOns): what shows
--- on the world map and the minimap, and what's logged automatically. The map
--- button's menu changes the same settings.
+-- on the minimap and what's logged automatically. What shows on the world map
+-- is chosen only in the map button's menu.
 
 local TITLE = "|cfff07d30Forged|r Forever Map Notes"
 local LEFT = 16     -- page margin
@@ -73,16 +73,8 @@ local function BuildPanel()
     title:SetText(TITLE)
     local intro = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     intro:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
-    intro:SetText("Choose which notes show on the world map and minimap, and what's logged automatically.")
+    intro:SetText("Minimap notes and automatic logging. The world map's filter is in the map button's menu.")
     y = -56
-
-    AddHeader("World map")
-    for _, category in ipairs(ns.CATEGORIES) do
-        local key = category.key
-        AddCheck(category.label, 0,
-            function() return ns:IsCategoryShown(key) end,
-            function(on) ns:SetCategoryShown(key, on) end)
-    end
 
     AddHeader("Minimap")
     AddCheck("Show notes on the minimap", 0, IsMinimapOn, function(on)
