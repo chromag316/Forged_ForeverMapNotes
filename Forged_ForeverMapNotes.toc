@@ -15,5 +15,6 @@ Minimap.lua
 Pins.xml
 Dialogs.lua
 Filter.lua
+Settings.lua
 Gathering.lua
 Vendors.lua

@@ -42,6 +42,7 @@ local function GetSpellName(spellID)
 end
 
 local function LogNode(category, title)
+    if not ns:IsAutoLogged(category) then return end
     local mapID, x, y = ns:GetLogPosition()
     if not mapID then return end
 

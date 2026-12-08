@@ -14,6 +14,8 @@ and enable it on the character select screen.
 - **Ctrl+Right-click** the world map: add a note.
 - **Right-click** a note: edit or delete it.
 - Note button in the map's bottom-left corner: show/hide categories, toggle auto-logging.
+- Settings page under **Esc > Options > AddOns** (or `/fmn settings`): which types
+  show on the world map and on the minimap, and which types are logged automatically.
 - Notes on your current map are also shown on the minimap (toggle in the same menu).
   They appear there as small dots: mining gold, herbs green, recipe vendors blue and all other notes white.
 - Mining, herb and treasure gathers are logged automatically.
@@ -24,7 +26,7 @@ and enable it on the character select screen.
   They're added to your notes once; deleting one keeps it deleted.
 
 Slash commands: `/fmn add <text>`, `/fmn show|hide <notes|mining|herb|treasure|recipes>`,
-`/fmn auto on|off`, `/fmn debug`, `/fmn count`.
+`/fmn auto on|off`, `/fmn settings`, `/fmn debug`, `/fmn count`.
 
 ## Screenshots
 

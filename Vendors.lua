@@ -102,7 +102,7 @@ frame:SetScript("OnEvent", function(self, event)
         merchantOpen = false
         return
     end
-    if not (merchantOpen and ns.db and ns.db.autoLog) then return end
+    if not (merchantOpen and ns.db and ns:IsAutoLogged("recipe")) then return end
     local ok, err = pcall(LogVendor)
     if not ok then
         ns:Debug("vendor error: " .. tostring(err))

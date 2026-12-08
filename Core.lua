@@ -22,8 +22,10 @@ local DEFAULTS = {
     notes = {},   -- [mapID] = { [noteID] = { x, y, title, category, created, npc?, items? } }
     hidden = {},  -- [categoryKey] = true when hidden on the map
     autoLog = true,
+    autoLogOff = {}, -- [categoryKey] = true when that type isn't auto-logged
     debug = false,
     minimap = true, -- show notes on the minimap
+    minimapHidden = {}, -- [categoryKey] = true when hidden on the minimap
     knownBatch = 0, -- last Data/KnownNodes.lua batch imported
 }
 
@@ -199,7 +201,16 @@ local function RemoveOverviewLogs()
 end
 
 local function InitDB()
+    -- The minimap used to follow the world map's filter. Start its own
+    -- setting from that filter so nothing appears or disappears on update.
+    local old = ForgedForeverMapNotesDB
+    local copyMapFilter = old and old.minimapHidden == nil and old.hidden
     ForgedForeverMapNotesDB = ApplyDefaults(ForgedForeverMapNotesDB or {}, DEFAULTS)
+    if copyMapFilter then
+        for key, hidden in pairs(copyMapFilter) do
+            ForgedForeverMapNotesDB.minimapHidden[key] = hidden
+        end
+    end
     ForgedForeverMapNotesCharDB = ApplyDefaults(ForgedForeverMapNotesCharDB or {}, CHAR_DEFAULTS)
     ns.db = ForgedForeverMapNotesDB
     ns.charDB = ForgedForeverMapNotesCharDB
@@ -367,6 +378,25 @@ function ns:SetCategoryShown(key, shown)
     ns:RefreshPins()
 end
 
+-- On the minimap: the minimap switch, then the type's own setting.
+function ns:IsShownOnMinimap(key)
+    return ns.db.minimap and not ns.db.minimapHidden[key]
+end
+
+function ns:SetMinimapCategoryShown(key, shown)
+    ns.db.minimapHidden[key] = (not shown) or nil
+    if ns.RefreshMinimap then ns:RefreshMinimap() end
+end
+
+-- Auto-logging: the auto-log switch, then the type's own setting.
+function ns:IsAutoLogged(key)
+    return ns.db.autoLog and not ns.db.autoLogOff[key]
+end
+
+function ns:SetCategoryAutoLogged(key, logged)
+    ns.db.autoLogOff[key] = (not logged) or nil
+end
+
 -- Slash commands ------------------------------------------------------------
 
 local function PrintHelp()
@@ -374,6 +404,7 @@ local function PrintHelp()
     print("  /fmn add <text>  - add a note at your position")
     print("  /fmn show|hide <notes|mining|herb|treasure|recipes>")
     print("  /fmn auto on|off - toggle automatic gathering and recipe vendor log")
+    print("  /fmn settings    - open the settings (also under Esc > Options > AddOns)")
     print("  /fmn debug       - toggle debug output (shows spell names/IDs)")
     print("  /fmn count       - number of stored notes")
 end
@@ -406,6 +437,8 @@ SlashCmdList.FORGEDFOREVERMAPNOTES = function(input)
     elseif cmd == "auto" then
         ns.db.autoLog = rest:lower() ~= "off"
         ns:Print("Automatic gathering and vendor log " .. (ns.db.autoLog and "on." or "off."))
+    elseif cmd == "settings" or cmd == "options" then
+        ns:OpenSettings()
     elseif cmd == "debug" then
         ns.db.debug = not ns.db.debug
         ns:Print("Debug " .. (ns.db.debug and "on." or "off."))
@@ -423,6 +456,7 @@ loader:RegisterEvent("ADDON_LOADED")
 loader:SetScript("OnEvent", function(self, event, name)
     if name == addonName then
         InitDB()
+        ns:SetupSettings()
         if WorldMapFrame then
             ns:SetupMap()
         end

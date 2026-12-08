@@ -104,7 +104,7 @@ local function RebuildShown(mapID)
     local notes = mapID and ns:GetNotes(mapID)
     if not notes then return end
     for _, note in pairs(notes) do
-        if ns:IsCategoryShown(note.category) then
+        if ns:IsShownOnMinimap(note.category) then
             shown[#shown + 1] = note
         end
     end
