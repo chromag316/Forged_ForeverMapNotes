@@ -10,7 +10,7 @@ local UPDATE_INTERVAL = 0.05 -- seconds between position updates
 -- Herbs dots: mining gold, herbs green and every other note white.
 local DOT_COLORS = {
     mining = { 0.93, 0.71, 0 }, -- the mining tracking dot's gold
-    herb   = { 0, 1, 0 },
+    herb   = { 0.25, 0.9, 0.25 },
 }
 local DEFAULT_DOT_COLOR = { 1, 1, 1 }
 
