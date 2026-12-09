@@ -30,17 +30,9 @@ and enable it on the character select screen.
 Slash commands: `/fmn add <text>`, `/fmn show|hide <notes|mining|herb|treasure|recipes>`,
 `/fmn auto on|off`, `/fmn settings`, `/fmn debug`, `/fmn count`.
 
-## Screenshots
+## Screenshot
 
-![Notes, mining and herb nodes on the Dun Morogh map](screenshots/screenshot-1.jpg)
-
-![Editing a map note](screenshots/screenshot-2.jpg)
-
-![The note button's menu: which categories show on the world map](screenshots/screenshot-3.jpg)
-
-![An herb node's tooltip](screenshots/screenshot-4.jpg)
-
-![A recipe vendor's tooltip with the recipes seen there](screenshots/screenshot-5.jpg)
+![Notes, mining and herb nodes on the Dun Morogh map, with a note's tooltip](screenshots/screenshot-1.jpg)
 
 ## Sharing gathering nodes
 
