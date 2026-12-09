@@ -7,14 +7,15 @@ local DOT_TEXTURE = "Interface\\AddOns\\" .. addonName .. "\\Textures\\Dot"
 local UPDATE_INTERVAL = 0.05 -- seconds between position updates
 
 -- Notes are drawn as small dots, like the game's own Find Minerals / Find
--- Herbs dots: mining gold, herbs green, recipe vendors blue and every other
--- note white.
+-- Herbs dots. Mining keeps the mining tracking dot's gold; the others use
+-- class colors, as the map's group member dots do.
 local DOT_COLORS = {
-    mining = { 0.93, 0.71, 0 }, -- the mining tracking dot's gold
-    herb   = { 0.25, 0.9, 0.25 },
-    recipe = { 0.25, 0.55, 1 }, -- close to the blue of player names
+    mining   = { 0.93, 0.71, 0 },        -- the mining tracking dot's gold
+    herb     = { 0.667, 0.827, 0.447 },  -- hunter green, #AAD372
+    treasure = { 0.776, 0.608, 0.427 },  -- warrior tan, #C69B6D
+    recipe   = { 0.247, 0.780, 0.922 },  -- mage light blue, #3FC7EB
 }
-local DEFAULT_DOT_COLOR = { 1, 1, 1 }
+local DEFAULT_DOT_COLOR = { 1, 1, 1 }    -- notes: priest white, #FFFFFF
 
 -- Minimap diameter in yards per zoom level (Minimap:GetZoom() + 1).
 local MINIMAP_YARDS = {

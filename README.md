@@ -17,7 +17,8 @@ and enable it on the character select screen.
 - Settings page under **Esc > Options > AddOns** (or `/fmn settings`): which types
   show on the minimap and which types are logged automatically.
 - Notes on your current map are also shown on the minimap (toggle in the same menu).
-  They appear there as small dots: mining gold, herbs green, recipe vendors blue and all other notes white.
+  They appear there as small dots: mining gold like the mining tracking dots, and the others in class colors:
+  herbs hunter green, treasure warrior tan, recipe vendors mage blue and notes priest white.
 - Mining, herb and treasure gathers are logged automatically.
 - Vendors that sell recipes are logged when you open their window. The note's
   tooltip lists every recipe seen there. Recipe vendor notes are saved per
