@@ -25,20 +25,6 @@ local function GetMenuEntries()
             function() ns:SetCategoryShown(category.key, not ns:IsCategoryShown(category.key)) end,
         }
     end
-    entries[#entries + 1] = "divider"
-    entries[#entries + 1] = {
-        "Show on minimap",
-        function() return ns.db.minimap end,
-        function()
-            ns.db.minimap = not ns.db.minimap
-            ns:RefreshMinimap()
-        end,
-    }
-    entries[#entries + 1] = {
-        "Auto-log gathering and vendors",
-        function() return ns.db.autoLog end,
-        function() ns.db.autoLog = not ns.db.autoLog end,
-    }
     return entries
 end
 
