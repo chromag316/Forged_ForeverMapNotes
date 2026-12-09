@@ -25,7 +25,9 @@ local DEFAULTS = {
     autoLogOff = {}, -- [categoryKey] = true when that type isn't auto-logged
     debug = false,
     minimap = true, -- show notes on the minimap
-    minimapHidden = {}, -- [categoryKey] = true when hidden on the minimap
+    -- [categoryKey] = true when hidden on the minimap. By default only the
+    -- gathering nodes show there.
+    minimapHidden = { note = true, treasure = true, recipe = true },
     knownBatch = 0, -- last Data/KnownNodes.lua batch imported
 }
 
@@ -134,7 +136,14 @@ end
 local function ApplyDefaults(db, defaults)
     for key, value in pairs(defaults) do
         if db[key] == nil then
-            db[key] = type(value) == "table" and {} or value
+            if type(value) == "table" then
+                -- A copy, so the defaults themselves are never changed.
+                local copy = {}
+                for k, v in pairs(value) do copy[k] = v end
+                db[key] = copy
+            else
+                db[key] = value
+            end
         end
     end
     return db
@@ -201,16 +210,7 @@ local function RemoveOverviewLogs()
 end
 
 local function InitDB()
-    -- The minimap used to follow the world map's filter. Start its own
-    -- setting from that filter so nothing appears or disappears on update.
-    local old = ForgedForeverMapNotesDB
-    local copyMapFilter = old and old.minimapHidden == nil and old.hidden
     ForgedForeverMapNotesDB = ApplyDefaults(ForgedForeverMapNotesDB or {}, DEFAULTS)
-    if copyMapFilter then
-        for key, hidden in pairs(copyMapFilter) do
-            ForgedForeverMapNotesDB.minimapHidden[key] = hidden
-        end
-    end
     ForgedForeverMapNotesCharDB = ApplyDefaults(ForgedForeverMapNotesCharDB or {}, CHAR_DEFAULTS)
     ns.db = ForgedForeverMapNotesDB
     ns.charDB = ForgedForeverMapNotesCharDB
