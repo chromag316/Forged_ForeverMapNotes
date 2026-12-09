@@ -78,3 +78,7 @@ account imports once. `--dry-run` reports counts without writing.
 - Gathering detection matches English spell names in `Gathering.lua`, so gathers
   aren't logged on clients in other languages. If a gather isn't logged, run
   `/fmn debug`, gather once, and add the printed spell name.
+
+## License
+
+[MIT](LICENSE), © 2026 Chromag316.
