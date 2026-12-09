@@ -13,10 +13,11 @@ and enable it on the character select screen.
 
 - **Ctrl+Right-click** the world map: add a note.
 - **Right-click** a note: edit or delete it.
-- Note button in the map's bottom-left corner: show/hide categories, toggle auto-logging.
-- Settings page under **Esc > Options > AddOns** (or `/fmn settings`): which types
-  show on the minimap and which types are logged automatically.
-- Notes on your current map are also shown on the minimap (toggle in the same menu).
+- Note button in the map's bottom-left corner: choose which categories show on the world map.
+- Settings page under **Esc > Options > AddOns** (or `/fmn settings`): turn minimap
+  notes and auto-logging on or off, and choose which types show on the minimap
+  and which types are logged automatically.
+- Notes on your current map are also shown on the minimap (toggle on the settings page).
   They appear there as small dots: mining gold like the mining tracking dots, and the others in class colors:
   herbs hunter green, treasure warrior tan, recipe vendors mage blue and notes priest white.
 - Mining, herb and treasure gathers are logged automatically.
@@ -35,7 +36,7 @@ Slash commands: `/fmn add <text>`, `/fmn show|hide <notes|mining|herb|treasure|r
 
 ![Editing a map note](screenshots/screenshot-2.jpg)
 
-![The note button's menu: categories, minimap and auto-logging](screenshots/screenshot-3.jpg)
+![The note button's menu: which categories show on the world map](screenshots/screenshot-3.jpg)
 
 ![An herb node's tooltip](screenshots/screenshot-4.jpg)
 
