@@ -10,24 +10,39 @@ local SPELL_CATEGORIES = {
     ["opening - no text"] = "treasure",
 }
 
--- "Opening" is also cast on crates, barrels, quest objects, lockboxes, etc.
--- Only targets whose lowercase name contains one of these count as treasure.
-local TREASURE_KEYWORDS = {
-    "chest",
-    "coffer",
-    "strongbox",
-    "footlocker",
+-- "Opening" is also cast on crates, barrels, quest objects, lockboxes, etc.,
+-- many of which have "chest" in their name. Only these exact (lowercase)
+-- names of world treasure chests are logged. If a real treasure chest isn't
+-- logged, turn on /fmn debug, open it, and add the printed name here.
+local TREASURE_NAMES = {
+    -- Classic
+    ["battered chest"] = true,
+    ["tattered chest"] = true,
+    ["solid chest"] = true,
+    ["large battered chest"] = true,
+    ["large iron bound chest"] = true,
+    ["large solid chest"] = true,
+    ["large mithril bound chest"] = true,
+    ["large darkwood chest"] = true,
+    ["battered footlocker"] = true,
+    ["dented footlocker"] = true,
+    ["mossy footlocker"] = true,
+    ["waterlogged footlocker"] = true,
+    ["scarlet footlocker"] = true,
+    ["buccaneer's strongbox"] = true,
+    -- The Burning Crusade
+    ["fel iron chest"] = true,
+    ["heavy fel iron chest"] = true,
+    ["bound fel iron chest"] = true,
+    ["adamantite bound chest"] = true,
+    ["solid adamantite chest"] = true,
+    ["bound adamantite chest"] = true,
+    ["felsteel chest"] = true,
 }
 
 local function IsTreasure(target)
     if not target or target == "" then return false end
-    local name = target:lower()
-    for _, keyword in ipairs(TREASURE_KEYWORDS) do
-        if name:find(keyword, 1, true) then
-            return true
-        end
-    end
-    return false
+    return TREASURE_NAMES[target:lower()] == true
 end
 
 -- Two logs of the same node closer than this (normalized map units) are merged.
