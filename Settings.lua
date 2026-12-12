@@ -104,7 +104,12 @@ local function BuildPanel()
     end
 
     -- The map button's menu and slash commands change these too.
+    -- The Options window calls OnRefresh each time it shows the page. OnShow
+    -- alone can be missed: a frame made without a parent counts as shown, so
+    -- moving it onto a canvas that is already visible fires no OnShow.
+    panel.OnRefresh = Refresh
     panel:SetScript("OnShow", Refresh)
+    panel:Hide()
 end
 
 -- Registration ---------------------------------------------------------------------
