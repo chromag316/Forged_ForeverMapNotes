@@ -4,7 +4,7 @@ local addonName, ns = ...
 -- on the minimap and what's logged automatically. What shows on the world map
 -- is chosen only in the map button's menu.
 
-local TITLE = "|cfff07d30Forged|r Forever Map Notes"
+local TITLE = "Forever Map Notes"   -- Options > AddOns list and page header
 local LEFT = 16     -- page margin
 local INDENT = 24   -- per-type checkboxes under a switch
 local ROW = 26      -- checkbox row height
