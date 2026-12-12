@@ -20,7 +20,10 @@ and enable it on the character select screen.
 - Notes on your current map are also shown on the minimap (toggle on the settings page).
   They appear there as small dots: mining gold like the mining tracking dots, and the others in class colors:
   herbs hunter green, treasure warrior tan, recipe vendors mage blue and notes priest white.
-- Mining, herb and treasure gathers are logged automatically.
+- Mining, herb and treasure gathers are logged automatically. Only world
+  treasure chests count as treasure (Battered, Solid and Large chests,
+  footlockers, Buccaneer's Strongbox and the Outland fel iron and adamantite
+  chests); quest containers and other objects you open aren't logged.
 - Vendors that sell recipes are logged when you open their window. The note's
   tooltip lists every recipe seen there. Recipe vendor notes are saved per
   character; all other notes are shared across the account.
@@ -70,6 +73,9 @@ account imports once. `--dry-run` reports counts without writing.
 - Gathering detection matches English spell names in `Gathering.lua`, so gathers
   aren't logged on clients in other languages. If a gather isn't logged, run
   `/fmn debug`, gather once, and add the printed spell name.
+- Treasure chests are matched by their exact English names in `TREASURE_NAMES`
+  in `Gathering.lua`. If a treasure chest isn't logged, run `/fmn debug`, open
+  it, and add the printed name in lowercase.
 
 ## License
 
