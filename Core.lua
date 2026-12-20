@@ -20,14 +20,7 @@ local DEFAULTS = {
     version = 1,
     nextID = 1,
     notes = {},   -- [mapID] = { [noteID] = { x, y, title, category, created, npc?, items? } }
-    hidden = {},  -- [categoryKey] = true when hidden on the map
-    autoLog = true,
-    autoLogOff = {}, -- [categoryKey] = true when that type isn't auto-logged
     debug = false,
-    minimap = true, -- show notes on the minimap
-    -- [categoryKey] = true when hidden on the minimap. By default only the
-    -- gathering nodes show there.
-    minimapHidden = { note = true, treasure = true, recipe = true },
     knownBatch = 0, -- last Data/KnownNodes.lua batch imported
 }
 
@@ -35,6 +28,18 @@ local DEFAULTS = {
 local CHAR_DEFAULTS = {
     nextID = 1,
     notes = {},   -- same shape as DEFAULTS.notes
+}
+
+-- Per-character settings, also in ForgedForeverMapNotesCharDB: the map filter
+-- and everything on the settings page.
+local SETTING_DEFAULTS = {
+    hidden = {},  -- [categoryKey] = true when hidden on the map
+    autoLog = true,
+    autoLogOff = {}, -- [categoryKey] = true when that type isn't auto-logged
+    minimap = true, -- show notes on the minimap
+    -- [categoryKey] = true when hidden on the minimap. By default only the
+    -- gathering nodes show there.
+    minimapHidden = { note = true, treasure = true, recipe = true },
 }
 
 -- Categories stored per character; everything else is account-wide.
@@ -149,6 +154,24 @@ local function ApplyDefaults(db, defaults)
     return db
 end
 
+-- Up to 1.1.3 the settings were account-wide. A character without its own
+-- settings yet starts from those (so nothing changes for existing players),
+-- otherwise from SETTING_DEFAULTS. The old account-wide values are only read.
+local function InitCharSettings()
+    for key, default in pairs(SETTING_DEFAULTS) do
+        if ns.charDB[key] == nil then
+            local value = ns.db[key]
+            if value == nil then value = default end
+            if type(value) == "table" then
+                local copy = {}
+                for k, v in pairs(value) do copy[k] = v end
+                value = copy
+            end
+            ns.charDB[key] = value
+        end
+    end
+end
+
 local function StoreForCategory(category)
     return CHAR_CATEGORIES[category] and ns.charDB or ns.db
 end
@@ -214,6 +237,7 @@ local function InitDB()
     ForgedForeverMapNotesCharDB = ApplyDefaults(ForgedForeverMapNotesCharDB or {}, CHAR_DEFAULTS)
     ns.db = ForgedForeverMapNotesDB
     ns.charDB = ForgedForeverMapNotesCharDB
+    InitCharSettings()
     MigrateNotes()
     RemoveOverviewLogs()
     ImportKnownNodes()
@@ -370,31 +394,31 @@ end
 -- Filters -------------------------------------------------------------------
 
 function ns:IsCategoryShown(key)
-    return not ns.db.hidden[key]
+    return not ns.charDB.hidden[key]
 end
 
 function ns:SetCategoryShown(key, shown)
-    ns.db.hidden[key] = (not shown) or nil
+    ns.charDB.hidden[key] = (not shown) or nil
     ns:RefreshPins()
 end
 
 -- On the minimap: the minimap switch, then the type's own setting.
 function ns:IsShownOnMinimap(key)
-    return ns.db.minimap and not ns.db.minimapHidden[key]
+    return ns.charDB.minimap and not ns.charDB.minimapHidden[key]
 end
 
 function ns:SetMinimapCategoryShown(key, shown)
-    ns.db.minimapHidden[key] = (not shown) or nil
+    ns.charDB.minimapHidden[key] = (not shown) or nil
     if ns.RefreshMinimap then ns:RefreshMinimap() end
 end
 
 -- Auto-logging: the auto-log switch, then the type's own setting.
 function ns:IsAutoLogged(key)
-    return ns.db.autoLog and not ns.db.autoLogOff[key]
+    return ns.charDB.autoLog and not ns.charDB.autoLogOff[key]
 end
 
 function ns:SetCategoryAutoLogged(key, logged)
-    ns.db.autoLogOff[key] = (not logged) or nil
+    ns.charDB.autoLogOff[key] = (not logged) or nil
 end
 
 -- Slash commands ------------------------------------------------------------
@@ -435,8 +459,8 @@ SlashCmdList.FORGEDFOREVERMAPNOTES = function(input)
         ns:SetCategoryShown(key, cmd == "show")
         ns:Print(("%s %s."):format(ns.CATEGORY_BY_KEY[key].label, cmd == "show" and "shown" or "hidden"))
     elseif cmd == "auto" then
-        ns.db.autoLog = rest:lower() ~= "off"
-        ns:Print("Automatic gathering and vendor log " .. (ns.db.autoLog and "on." or "off."))
+        ns.charDB.autoLog = rest:lower() ~= "off"
+        ns:Print("Automatic gathering and vendor log " .. (ns.charDB.autoLog and "on." or "off."))
     elseif cmd == "settings" or cmd == "options" then
         ns:OpenSettings()
     elseif cmd == "debug" then

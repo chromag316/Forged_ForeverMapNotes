@@ -113,7 +113,7 @@ end
 -- The client may hand addons protected ("secret") values that error when
 -- compared, so never let a bad event break the addon.
 frame:SetScript("OnEvent", function(self, event, ...)
-    if not (ns.db and ns.db.autoLog) then return end
+    if not (ns.charDB and ns.charDB.autoLog) then return end
     local ok, err = pcall(OnEvent, event, ...)
     if not ok then
         ns:Debug("gathering error: " .. tostring(err))
@@ -176,7 +176,7 @@ end
 local errorFrame = CreateFrame("Frame")
 errorFrame:RegisterEvent("UI_ERROR_MESSAGE")
 errorFrame:SetScript("OnEvent", function(self, event, ...)
-    if not (ns.db and ns.db.autoLog) then return end
+    if not (ns.charDB and ns.charDB.autoLog) then return end
     local ok, err = pcall(OnErrorMessage, ...)
     if not ok then
         ns:Debug("gathering error: " .. tostring(err))

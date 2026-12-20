@@ -112,7 +112,7 @@ local function RebuildShown(mapID)
 end
 
 local function UpdatePins()
-    if not (ns.db and ns.db.minimap) then
+    if not (ns.charDB and ns.charDB.minimap) then
         HideAllPins()
         return
     end

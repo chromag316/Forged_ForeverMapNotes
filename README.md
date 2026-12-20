@@ -27,6 +27,8 @@ and enable it on the character select screen.
 - Vendors that sell recipes are logged when you open their window. The note's
   tooltip lists every recipe seen there. Recipe vendor notes are saved per
   character; all other notes are shared across the account.
+- The map filter and the settings page are saved per character. A character's
+  first login with this version keeps the settings it had before.
 - The addon ships with known mining and herb nodes (`Data/KnownNodes.lua`).
   They're added to your notes once; deleting one keeps it deleted.
 

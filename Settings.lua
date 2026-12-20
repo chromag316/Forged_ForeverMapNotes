@@ -59,8 +59,8 @@ local function AddCheck(text, x, get, set, enabledIf)
     return check
 end
 
-local function IsMinimapOn() return ns.db.minimap end
-local function IsAutoLogOn() return ns.db.autoLog end
+local function IsMinimapOn() return ns.charDB.minimap end
+local function IsAutoLogOn() return ns.charDB.autoLog end
 
 -- Page -----------------------------------------------------------------------------
 
@@ -78,26 +78,26 @@ local function BuildPanel()
 
     AddHeader("Minimap")
     AddCheck("Show notes on the minimap", 0, IsMinimapOn, function(on)
-        ns.db.minimap = on
+        ns.charDB.minimap = on
         ns:RefreshMinimap()
     end)
     for _, category in ipairs(ns.CATEGORIES) do
         local key = category.key
         AddCheck(category.label, INDENT,
-            function() return not ns.db.minimapHidden[key] end,
+            function() return not ns.charDB.minimapHidden[key] end,
             function(on) ns:SetMinimapCategoryShown(key, on) end,
             IsMinimapOn)
     end
 
     AddHeader("Auto-log")
     AddCheck("Log gathering and recipe vendors automatically", 0, IsAutoLogOn, function(on)
-        ns.db.autoLog = on
+        ns.charDB.autoLog = on
     end)
     for _, category in ipairs(ns.CATEGORIES) do
         local key = category.key
         if key ~= "note" then -- plain notes are only ever added by hand
             AddCheck(category.label, INDENT,
-                function() return not ns.db.autoLogOff[key] end,
+                function() return not ns.charDB.autoLogOff[key] end,
                 function(on) ns:SetCategoryAutoLogged(key, on) end,
                 IsAutoLogOn)
         end
